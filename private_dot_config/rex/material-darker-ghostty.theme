@@ -1,0 +1,23 @@
+# Material Darker with custom overrides from ~/.config/ghostty/config
+palette = 0=#000000
+palette = 1=#ff5370
+palette = 2=#c3e88d
+palette = 3=#ffcb6b
+palette = 4=#82aaff
+palette = 5=#c792ea
+palette = 6=#80cbc4
+palette = 7=#b0bec5
+palette = 8=#545454
+palette = 9=#ff879b
+palette = 10=#d5efaf
+palette = 11=#ffdb97
+palette = 12=#a8c4ff
+palette = 13=#d8b3f0
+palette = 14=#a5dbd6
+palette = 15=#eeffff
+background = #212121
+foreground = #eeffff
+cursor-color = #94ff86
+cursor-text = #212121
+selection-background = #353535
+selection-foreground = #eeffff
