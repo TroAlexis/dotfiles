@@ -2,10 +2,10 @@
 nerdfont: true
 agent: ppi
 agents:
-  ppi:            # ppi picker inside the pane; "--" forwards the prompt to pi
+  ppi:            # ppi code profile; "--" forwards the prompt to pi
     type: pi
     command: ppi
-    args: ["--"]
+    args: ["code", "--"]
 
 # Window name in the catppuccin status bar; project config lives in .workmux.yaml
 window_prefix: "󰘬 "

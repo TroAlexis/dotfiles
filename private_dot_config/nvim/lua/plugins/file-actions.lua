@@ -70,6 +70,10 @@ return {
         end)
       end
 
+      opts.picker.sources = opts.picker.sources or {}
+      opts.picker.sources.explorer = opts.picker.sources.explorer or {}
+      add_picker_keys(opts.picker.sources.explorer)
+
       local config = opts.picker.config
 
       opts.picker.config = function(picker_opts)

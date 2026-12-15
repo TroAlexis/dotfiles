@@ -1,8 +1,12 @@
 #!/usr/bin/env bash
-# tmux popup helper for the workmux menu: add | branch | prompt | open | remove | close
-# Popups have no TMUX_PANE, so workmux can't infer the session; ask tmux and pass it explicitly.
+# Popup helper for the workmux menu: add | branch | prompt | open | remove | close
+# Tmux popups have no TMUX_PANE, so pass --parent-session explicitly when inside tmux.
+# Rex floating layers inherit $REX_BLOCK, so workmux infers the Rex session natively.
 action="$1"
-sess=(--parent-session "$(tmux display-message -p '#S')")
+sess=()
+if [ -n "${TMUX:-}" ]; then
+  sess=(--parent-session "$(tmux display-message -p '#S')")
+fi
 case "$action" in
   add)    printf 'Branch: '; read -r arg; cmd=(workmux add "${sess[@]}" "$arg") ;;
   prompt) printf 'Prompt: '; read -r arg; cmd=(workmux add "${sess[@]}" -A -p "$arg") ;;

@@ -1,4 +1,4 @@
--- Alt+h/j/k/l moves across nvim splits and tmux panes as one grid; Alt+H/J/K/L resizes.
+-- Alt+h/j/k/l moves across nvim splits and tmux/Rex panes as one grid; Alt+H/J/K/L resizes.
 -- Normal and terminal mode, plus insert for Alt+h/l (unmapped, they'd act as <Esc>h);
 -- LazyVim's Alt+j/k move-line still works in insert and visual mode.
 local function split(fn)
@@ -7,17 +7,21 @@ local function split(fn)
   end
 end
 
+local mux_backend = (vim.env.REX_BLOCK and not vim.env.TMUX) and "smart-splits-backend-rex"
+  or "smart-splits-backend-tmux"
+
 return {
   {
     "smart-splits-nvim/smart-splits.nvim",
     lazy = false, -- sets tmux's @pane-is-vim on startup; the tmux bindings check it
     dependencies = {
       { "smart-splits-nvim/backend-tmux", main = "smart-splits-backend-tmux" },
+      { "rawnly/smart-splits-backend-rex", opts = {} },
     },
-    -- at_edge must match the tmux bindings, which stop at the window edge;
-    -- float = "mux": from a float (lazygit), go straight to tmux instead of focusing the editor first,
+    -- at_edge must match the mux bindings, which stop at the window edge;
+    -- float = "mux": from a float (lazygit), go straight to the mux instead of focusing the editor first,
     -- so the float is still focused when you come back
-    opts = { move = { at_edge = "stop", float = "mux" }, mux = { backend = "smart-splits-backend-tmux" } },
+    opts = { move = { at_edge = "stop", float = "mux" }, mux = { backend = mux_backend } },
     keys = {
       { "<M-h>", split("move_cursor_left"), desc = "Window/pane left", mode = { "n", "i", "t" } },
       { "<M-j>", split("move_cursor_down"), desc = "Window/pane down", mode = { "n", "t" } },

@@ -3,3 +3,12 @@ alias zz='z -'
 # Pick a sesh session from anywhere (outside tmux it attaches, inside it switches)
 t() { local s; s=$(sesh list -d --icons | fzf --ansi --no-sort --prompt '⚡  ' --preview 'sesh preview {}') && sesh connect "$s"; }
 alias cc='claude --dangerously-skip-permissions'
+alias agyy='agy --dangerously-skip-permissions'
+# Mirror/control Redmi Note 10 Pro (sweet) over Wireless ADB
+phone-screen() {
+  adb devices | grep -q '192\.168\.2\.20:5555[[:space:]]*device' || {
+    adb disconnect 192.168.2.20:5555 >/dev/null 2>&1
+    adb connect 192.168.2.20:5555 >/dev/null
+  }
+  scrcpy -s 192.168.2.20:5555 "$@"
+}

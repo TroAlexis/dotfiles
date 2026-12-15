@@ -1,7 +1,7 @@
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
 # user bins: claude, workmux, ppi, obsidian, agy
-export PATH="/Users/atroshin/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
 
 # go install'd tools: dlv, goplay (golangci-lint comes from brew, gopls from mason)
-export PATH="$PATH:/Users/atroshin/go/bin"
+export PATH="$PATH:$HOME/go/bin"

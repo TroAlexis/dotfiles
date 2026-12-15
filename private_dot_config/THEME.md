@@ -23,12 +23,12 @@ Find its version-controlled source with `chezmoi source-path ~/.config/themes/Ma
 | nvim | `.config/nvim/colors/material-darker.lua` | `:colorscheme material-darker` entry point |
 | nvim | `.config/nvim/lua/plugins/colorscheme.lua`, `.config/nvim/lua/lualine/themes/material-darker.lua` | default selection, Catppuccin dependency, bufferline/lualine adapters |
 | nvim | `.config/nvim/lua/config/autocmds.lua` | `theme_tweaks()` — theme-agnostic, derives from the active colorscheme |
-| nvim | `.config/nvim/after/queries/{typescript,tsx}/highlights.scm` | import + JSX captures treesitter gets wrong |
-| terminal | `.config/ghostty/config` | `theme = Material Darker` + palette fixes |
+| nvim | `.config/nvim/after/queries/{typescript,tsx,yaml}/highlights.scm` | import, JSX, and YAML captures treesitter gets wrong |
+| terminal | `.config/ghostty/config`, `.config/rex/material-darker-ghostty.theme` | `theme = Material Darker` + palette fixes |
 | tmux | `.config/tmux/tmux.conf` | `@thm_*` set **before** the catppuccin plugin runs |
-| prompt | `dot_p10k.zsh` | all colours are `#rrggbb` |
+| prompt | `.config/starship.toml` | inherits terminal ANSI palette |
 | pagers | `dot_gitconfig` `[delta]`, `.config/bat/themes/Material Darker.tmTheme` | delta reads git config; bat theme also drives delta's syntax |
-| tools | `.config/atuin/themes/material-darker.toml`, `.config/lazygit`, `dot_zshrc` (fzf) | |
+| tools | `.config/atuin/themes/material-darker.toml`, `.config/television/themes/material-darker.toml`, `.config/yazi/theme.toml`, `.config/lazygit`, `dot_zshrc` (fzf) | |
 
 ## Neovim theme
 

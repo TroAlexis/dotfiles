@@ -49,6 +49,7 @@ case ":$PATH:" in
 esac
 # pnpm end
 
+# tv binds ^T (autocomplete) and ^R (history); atuin runs after so ^R stays atuin
 eval "$(tv init zsh)"
 
 eval "$(atuin init zsh)"
