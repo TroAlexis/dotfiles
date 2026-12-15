@@ -59,6 +59,25 @@ end
 
 vim.keymap.set("x", "<leader>y", copy_selection_location, { desc = "Copy selection location" })
 
+vim.keymap.set("n", "<leader>fy", function()
+  local file = current_file()
+  if not file then
+    return vim.notify("Current buffer has no file", vim.log.levels.WARN)
+  end
+  vim.fn.setreg("+", file)
+  vim.notify(file)
+end, { desc = "Copy file path (relative)" })
+
+vim.keymap.set("n", "<leader>fY", function()
+  local name = vim.api.nvim_buf_get_name(0)
+  if name == "" then
+    return vim.notify("Current buffer has no file", vim.log.levels.WARN)
+  end
+  local file = vim.fn.fnamemodify(name, ":p")
+  vim.fn.setreg("+", file)
+  vim.notify(file)
+end, { desc = "Copy file path (absolute)" })
+
 vim.keymap.set("n", "<leader>fD", function()
   Snacks.terminal(nil, { cwd = vim.fn.expand("%:p:h") })
 end, { desc = "Terminal (buffer dir)" })
