@@ -30,7 +30,7 @@ require("lazy").setup({
     version = false, -- always use the latest git commit
   },
   dev = { path = "~/projects", fallback = true },
-  install = { colorscheme = { "tokyonight", "habamax" } },
+  install = { colorscheme = { "material-darker", "habamax" } },
   checker = {
     enabled = true, -- check for plugin updates periodically
     notify = false, -- notify on update

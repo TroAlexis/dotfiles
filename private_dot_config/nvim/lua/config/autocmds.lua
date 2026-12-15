@@ -12,7 +12,10 @@ vim.filetype.add({
   },
 })
 
+local user_augroup = vim.api.nvim_create_augroup("user_autocmds", { clear = true })
+
 vim.api.nvim_create_autocmd("FileType", {
+  group = user_augroup,
   pattern = "markdown",
   callback = function(args)
     vim.diagnostic.enable(false, { bufnr = args.buf })
@@ -23,8 +26,9 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
--- Keep at most ten listed buffers; never discard edits or buffers shown in a window.
+-- Keep at most ten listed buffers; never discard edits, special buffers, or buffers shown in a window.
 vim.api.nvim_create_autocmd("BufEnter", {
+  group = user_augroup,
   callback = function()
     vim.schedule(function()
       local buffers = vim.fn.getbufinfo({ buflisted = 1 })
@@ -32,7 +36,7 @@ vim.api.nvim_create_autocmd("BufEnter", {
       local excess = #buffers - 10
       for _, buffer in ipairs(buffers) do
         if excess <= 0 then break end
-        if buffer.changed == 0 and #vim.fn.win_findbuf(buffer.bufnr) == 0 then
+        if buffer.changed == 0 and vim.bo[buffer.bufnr].buftype == "" and #vim.fn.win_findbuf(buffer.bufnr) == 0 then
           vim.api.nvim_buf_delete(buffer.bufnr, {})
           excess = excess - 1
         end
@@ -78,5 +82,5 @@ local function theme_tweaks()
   dim_diff_delete()
   markdown_heading_backgrounds()
 end
-vim.api.nvim_create_autocmd("ColorScheme", { callback = theme_tweaks })
+vim.api.nvim_create_autocmd("ColorScheme", { group = user_augroup, callback = theme_tweaks })
 theme_tweaks()

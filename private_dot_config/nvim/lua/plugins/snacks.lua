@@ -9,6 +9,9 @@ return {
       -- Scheduled: placement loads snacks.image, which snapshots its config on load; requiring it
       -- here (before Snacks.setup) froze image opts at the defaults.
       vim.schedule(function()
+        if not (Snacks and Snacks.image) then
+          return
+        end
         local P = require("snacks.image.placement")
         local update = P.update
         P.update = function(self)

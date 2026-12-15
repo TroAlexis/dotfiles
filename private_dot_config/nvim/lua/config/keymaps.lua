@@ -4,7 +4,11 @@
 vim.keymap.set("n", "U", "<C-r>", { desc = "Redo" })
 
 local function current_file()
-  local file = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(0), ":p")
+  local name = vim.api.nvim_buf_get_name(0)
+  if name == "" then
+    return nil
+  end
+  local file = vim.fn.fnamemodify(name, ":p")
   local root = LazyVim and LazyVim.root and LazyVim.root.get({ normalize = true }) or vim.uv.cwd()
 
   -- Copy project-relative paths; fall back to cwd-relative if LazyVim has no root.
@@ -31,6 +35,10 @@ local function copy_selection_location()
   end
 
   local file = current_file()
+  if not file then
+    vim.notify("Current buffer has no file", vim.log.levels.WARN)
+    return
+  end
   local location
 
   -- Keep linewise selections compact; otherwise preserve exact columns for LLMs/tools.
@@ -45,6 +53,7 @@ local function copy_selection_location()
   end
 
   vim.fn.setreg("+", location)
+  vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<Esc>", true, false, true), "nx", false)
   vim.notify(location)
 end
 

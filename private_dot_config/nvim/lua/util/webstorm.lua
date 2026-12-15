@@ -49,7 +49,7 @@ local function picker_item_file(picker, item)
   end
 
   if not vim.startswith(file, "/") then
-    file = vim.fs.joinpath(picker:cwd() or vim.fn.getcwd(), file)
+    file = vim.fs.joinpath(item.cwd or picker:cwd() or vim.fn.getcwd(), file)
   end
 
   return vim.fs.normalize(file)
