@@ -35,6 +35,11 @@ customCommands:
     command: ~/.config/lazygit/codediff.sh {{.SelectedLocalCommit.Sha}}~ {{.SelectedLocalCommit.Sha}}
     output: terminal
   - key: <c-v>
+    context: subCommits
+    description: CodeDiff commit
+    command: ~/.config/lazygit/codediff.sh {{.SelectedSubCommit.Sha}}~ {{.SelectedSubCommit.Sha}}
+    output: terminal
+  - key: <c-v>
     context: localBranches
     description: CodeDiff working tree vs branch
     command: ~/.config/lazygit/codediff.sh {{.SelectedLocalBranch.Name}}
