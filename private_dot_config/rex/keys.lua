@@ -94,6 +94,7 @@ rex.bind(PREFIX .. ">[BracketLeft]", "pane.copy_mode.enter")
 -- Layouts, popups, TUI tools mode
 rex.bind(PREFIX .. ">shift+[KeyP]", "agentic_layout")
 rex.bind(PREFIX .. ">ctrl+[KeyT]", "client.quick_terminal.toggle")
+rex.bind("ctrl+[Backquote]", "client.quick_terminal.toggle") -- global Quick Terminal hotkey (US/RU layout-safe)
 rex.bind(PREFIX .. ">space", "client.mode.enter", { name = "tools", once = true })
 rex.bind(PREFIX .. ">[KeyD]", "pane.minimize_floating")
 
