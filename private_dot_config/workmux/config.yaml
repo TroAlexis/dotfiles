@@ -1,11 +1,6 @@
 # workmux global config — https://github.com/raine/workmux
 nerdfont: true
-agent: ppi
-agents:
-  ppi:            # ppi code profile; "--" forwards the prompt to pi
-    type: pi
-    command: ppi
-    args: ["code", "--"]
+agent: pi
 
 # Window name in the catppuccin status bar; project config lives in .workmux.yaml
 window_prefix: "󰘬 "
@@ -17,10 +12,10 @@ panes:
   - split: horizontal
     percentage: 35
 
-# `workmux add -A`: branch name from the prompt. Pinned to a profile because the ppi picker has no tty here.
+# `workmux add -A`: branch name from the prompt.
 auto_name:
-  # workmux pipes its own naming instructions via stdin, so pi needs no coding system prompt, tools, AGENTS.md or session
-  command: "ppi mini -- -p --no-tools --no-context-files --no-session --system-prompt 'You output only a kebab-case git branch name.'"
+  # workmux pipes its own naming instructions via stdin, so pi needs no coding system prompt, tools, AGENTS.md, extensions, skills or session
+  command: "pi --no-extensions --no-skills -p --no-tools --no-context-files --no-session --system-prompt 'You output only a kebab-case git branch name.'"
   background: true
 
 # Keep catppuccin window-status formats (zoom flag); @workmux_status is added there
