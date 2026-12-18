@@ -1,0 +1,8 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/usr/bin/env bash
+set -euo pipefail
+
+# sidebar-jump.swift: {{ include "private_dot_config/rex/scripts/sidebar-jump.swift" | sha256sum }}
+# build-sidebar-jump.sh: {{ include "private_dot_config/rex/scripts/executable_build-sidebar-jump.sh" | sha256sum }}
+exec {{ joinPath .chezmoi.homeDir ".config/rex/scripts/build-sidebar-jump.sh" | quote }}
+{{ end -}}

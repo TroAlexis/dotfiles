@@ -82,6 +82,7 @@ rex.bind(PREFIX .. ">[KeyA]", "client.navigate.back")
 rex.bind(PREFIX .. ">[Comma]", "client.tab.rename")
 rex.bind(PREFIX .. ">[KeyW]", "pane.go_to")
 rex.bind(PREFIX .. ">shift+[KeyW]", "pane.view_activity")
+rex.bind(PREFIX .. ">[KeyB]", "sidebar_jump")
 
 -- Numbered tabs (1-9)
 for i = 1, 9 do

@@ -46,6 +46,26 @@ rex.action({
 -- --- workmux ---
 
 local WORKMUX_SCRIPT = HOME .. "/.config/tmux/scripts/workmux.sh"
+local SIDEBAR_JUMP_BIN = HOME .. "/.local/share/rex/bin/rex-sidebar-jump"
+
+-- --- sidebar-jump ---
+
+rex.action({
+  name = "sidebar_jump",
+  title = "Sidebar: Quick Jump",
+  category = "Navigation",
+  keywords = "sidebar jump session window tab activity hint",
+  run = function()
+    local h, err = rex.exec.start({ SIDEBAR_JUMP_BIN }, {
+      detach = true,
+      stdout = false,
+      stderr = false,
+    })
+    if not h then
+      error((err or "failed to launch rex-sidebar-jump") .. " (build with ~/.config/rex/scripts/build-sidebar-jump.sh)", 0)
+    end
+  end,
+})
 
 rex.action({
   name = "workmux_dashboard",
